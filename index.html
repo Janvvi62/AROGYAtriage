@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ArogyaTriage AI — Preliminary Health Risk Assessment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- =========================================================
+       VIEW 1: 50/50 SPLIT-SCREEN PATIENT TRIAGE INTAKE PORTAL
+       Route: #/auth
+  ========================================================== -->
+  <section id="view-auth" class="auth-view" aria-label="ArogyaTriage AI Patient Triage Intake Portal">
+    <!-- Left Hero Panel: Deep Charcoal-Navy -->
+    <div class="auth-hero">
+      <div class="auth-hero-inner">
+        <header class="brand-lockup brand-lockup--light">
+          <span class="brand-star" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 1.5L14.6 9.4L22.5 12L14.6 14.6L12 22.5L9.4 14.6L1.5 12L9.4 9.4L12 1.5Z" fill="#D99B26"/>
+            </svg>
+          </span>
+          <span class="brand-wordmark">ArogyaTriage AI</span>
+        </header>
+
+        <div class="auth-hero-body">
+          <p class="eyebrow eyebrow--gold">• CLINICAL PRE-TRIAGE &amp; RISK ENGINE</p>
+          <h1 class="auth-headline">Eliminating guesswork in preliminary health risk assessment.</h1>
+          <blockquote class="auth-quote">
+            “Every delayed escalation begins with an unquantified vital sign. Deterministic red-flag safety paired with explainable risk scoring turns raw symptoms into immediate clinical clarity.”
+          </blockquote>
+        </div>
+
+        <footer class="auth-kpi-strip" aria-label="Clinical Engine Benchmarks">
+          <div class="kpi-item">
+            <div class="kpi-value kpi-value--gold">0 ms</div>
+            <div class="kpi-label">RED-FLAG ESCALATION</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-value">100%</div>
+            <div class="kpi-label">OFFLINE RULE COVERAGE</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-value kpi-value--gold">SBAR</div>
+            <div class="kpi-label">DOCTOR HANDOVER FORMAT</div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Right Portal Panel: Warm Alabaster Patient Triage Intake Form -->
+    <div class="auth-portal">
+      <div class="auth-portal-inner">
+        <div class="auth-portal-header">
+          <div class="portal-header-top">
+            <span class="eyebrow eyebrow--muted">MH01 • RAPID REGISTRATION</span>
+            <button type="button" id="btn-autofill-sample" class="autofill-link">[ Autofill Sample Vitals ]</button>
+          </div>
+          <h2 class="portal-title">Patient Triage Intake</h2>
+          <p class="portal-subtitle">Enter patient details and presenting symptoms to begin preliminary risk stratification.</p>
+        </div>
+
+        <form id="portal-intake-form" class="portal-intake-card" novalidate>
+          <div id="portal-validation-alert" class="alert-surface alert-surface--crimson hidden" role="alert"></div>
+
+          <!-- Input Row 1: Name/ID & Age -->
+          <div class="portal-row-2">
+            <div class="field-group">
+              <label for="auth-name" class="field-label">Patient Full Name / ID *</label>
+              <input type="text" id="auth-name" class="input-control" placeholder="e.g., Rohan Sharma or PT-1042" required>
+            </div>
+            <div class="field-group">
+              <label for="auth-age" class="field-label">Age (Years) *</label>
+              <input type="number" id="auth-age" class="input-control" min="0" max="120" placeholder="e.g., 45" required>
+            </div>
+          </div>
+
+          <!-- Input Row 2: Biological Sex & Symptom Onset / Duration -->
+          <div class="portal-row-2">
+            <div class="field-group">
+              <span class="field-label">Biological Sex</span>
+              <div class="segmented-pills" role="radiogroup" aria-label="Biological Sex">
+                <label class="seg-pill">
+                  <input type="radio" name="auth-sex" value="M" checked>
+                  <span>Male</span>
+                </label>
+                <label class="seg-pill">
+                  <input type="radio" name="auth-sex" value="F">
+                  <span>Female</span>
+                </label>
+                <label class="seg-pill">
+                  <input type="radio" name="auth-sex" value="O">
+                  <span>Other</span>
+                </label>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="auth-duration" class="field-label">Symptom Onset / Duration</label>
+              <select id="auth-duration" class="input-control">
+                <option value="acute_hours">Sudden (&lt; 6 hours)</option>
+                <option value="subacute_days" selected>1–3 days</option>
+                <option value="prolonged_week">4–7 days</option>
+                <option value="chronic">&gt; 1 week</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Primary Presenting Symptoms -->
+          <div class="field-group">
+            <span class="field-label">Primary Presenting Symptoms *</span>
+            <div class="checkbox-chips" id="auth-symptom-chips">
+              <label class="chip-check"><input type="checkbox" name="auth-sym" value="chest_pain"> Chest Pain / Pressure</label>
+              <label class="chip-check"><input type="checkbox" name="auth-sym" value="shortness_of_breath"> Shortness of Breath</label>
+              <label class="chip-check"><input type="checkbox" name="auth-sym" value="high_fever"> High Fever</label>
+              <label class="chip-check"><input type="checkbox" name="auth-sym" value="dizziness"> Dizziness / Syncope</label>
+              <label class="chip-check"><input type="checkbox" name="auth-sym" value="fatigue"> Persistent Fatigue</label>
+              <label class="chip-check"><input type="checkbox" name="auth-sym" value="polydipsia"> Excessive Thirst</label>
+              <label class="chip-check"><input type="checkbox" name="auth-sym" value="headache"> Headache</label>
+              <label class="chip-check"><input type="checkbox" name="auth-sym" value="abdominal_pain"> Abdominal Pain</label>
+              <label class="chip-check"><input type="checkbox" name="auth-sym" value="cough"> Cough / Sore Throat</label>
+            </div>
+          </div>
+
+          <!-- Optional Baseline Vitals (Quick Entry) -->
+          <div class="field-group">
+            <div class="label-with-action">
+              <span class="field-label">Optional Baseline Vitals (Quick Entry)</span>
+              <span class="mono-meta">LEAVE BLANK FOR STANDARD DEFAULTS</span>
+            </div>
+            <div class="vitals-quick-row">
+              <div class="vital-mini-field">
+                <label for="auth-sbp" class="vital-mini-label">Systolic BP (mmHg)</label>
+                <input type="number" id="auth-sbp" class="input-control input-mono" min="40" max="280" placeholder="120">
+              </div>
+              <div class="vital-mini-field">
+                <label for="auth-hr" class="vital-mini-label">Heart Rate (bpm)</label>
+                <input type="number" id="auth-hr" class="input-control input-mono" min="20" max="240" placeholder="78">
+              </div>
+              <div class="vital-mini-field">
+                <label for="auth-spo2" class="vital-mini-label">SpO2 (%)</label>
+                <input type="number" id="auth-spo2" class="input-control input-mono" min="50" max="100" placeholder="98">
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="portal-actions">
+            <button type="button" id="btn-continue-wizard" class="btn btn--primary btn--full">
+              Continue to Detailed Vitals &amp; History →
+            </button>
+            <button type="button" id="btn-instant-triage" class="btn btn--outline btn--full">
+              Run Instant Preliminary Triage →
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 2: APP SHELL & CLINICAL TRIAGE WORKSPACE
+       Routes: #/dashboard, #/intake, #/ledger, #/sbar, #/routing
+  ========================================================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Fixed Top Bar (64px) -->
+    <header class="topbar no-print">
+      <div class="topbar-left">
+        <button type="button" id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <a href="#/auth" class="brand-lockup brand-lockup--dark" title="Return to Patient Triage Intake">
+          <span class="brand-star" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 1.5L14.6 9.4L22.5 12L14.6 14.6L12 22.5L9.4 14.6L1.5 12L9.4 9.4L12 1.5Z" fill="#D99B26"/>
+            </svg>
+          </span>
+          <span class="brand-wordmark">ArogyaTriage AI</span>
+        </a>
+      </div>
+
+      <div class="topbar-center">
+        <div class="search-wrapper">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="text" id="global-search-input" class="search-input" placeholder="Search symptoms, red flags, or clinical conditions..." autocomplete="off" aria-label="Search symptoms or conditions">
+          <kbd class="kbd-badge">/</kbd>
+          <div id="search-results-dropdown" class="search-dropdown hidden" role="listbox"></div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span id="offline-status-pill" class="status-pill status-pill--emerald">
+          <span class="status-dot"></span>
+          <span id="offline-status-text">● Offline Ready</span>
+        </span>
+
+        <button type="button" id="btn-engine-status" class="btn-topbar-gear" title="Configure optional Gemini AI Engine">
+          ⚙ AI Engine Settings
+        </button>
+
+        <div class="lang-select-wrap">
+          <select id="language-selector" class="lang-select" aria-label="Select Language">
+            <option value="en">English (en-US) ▾</option>
+            <option value="hi">Hindi (hi-IN) ▾</option>
+            <option value="kn">Kannada (kn-IN) ▾</option>
+          </select>
+        </div>
+
+        <span id="active-case-badge" class="case-badge pill--blue">[ NO ACTIVE PATIENT ]</span>
+      </div>
+    </header>
+
+    <!-- Fixed Left Sidebar (240px) -->
+    <aside id="sidebar" class="sidebar no-print" aria-label="Clinical Workspace Navigation">
+      <nav class="sidebar-nav">
+        <a href="#/dashboard" class="nav-item active" data-route="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/>
+            <rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>
+          </svg>
+          <span data-i18n="navDashboard">Triage Dashboard</span>
+        </a>
+        <a href="#/intake" class="nav-item" data-route="intake">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14"/><path d="M5 12h14"/>
+          </svg>
+          <span data-i18n="navIntake">New Risk Assessment</span>
+        </a>
+        <a href="#/ledger" class="nav-item" data-route="ledger">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          <span data-i18n="navLedger">Explainable Risk Ledger</span>
+        </a>
+        <a href="#/sbar" class="nav-item" data-route="sbar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+            <rect x="8" y="2" width="8" height="4" rx="1"/>
+          </svg>
+          <span data-i18n="navSbar">SBAR Doctor Handover</span>
+        </a>
+        <a href="#/routing" class="nav-item" data-route="routing">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+          </svg>
+          <span data-i18n="navRouting">Specialist Routing</span>
+        </a>
+        <a href="#/queue" class="nav-item" data-route="queue">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+            <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+          <span data-i18n="navQueue">Triage Queue</span>
+          <span id="sidebar-queue-count" class="nav-count-badge">0</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-section">
+        <p class="eyebrow eyebrow--muted sidebar-heading">RECENT ASSESSMENTS</p>
+        <div id="sidebar-history-list" class="history-list"></div>
+        <a href="#/queue" class="sidebar-queue-link">View All in Queue →</a>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="#/auth" class="sidebar-back-link">← Patient Intake Portal</a>
+        <p class="clinical-disclaimer">Preliminary triage decision support only. Not a replacement for emergency medical care.</p>
+      </div>
+    </aside>
+
+    <!-- Main Scrollable Canvas -->
+    <main id="workspace-main" class="workspace-main">
+      <!-- Print-Only Hospital SBAR Header & Compact Vitals Table -->
+      <div class="print-only print-header-wrap">
+        <div class="print-header">
+          <div>
+            <strong class="print-brand">AROGYATRIAGE AI — CLINICAL SBAR HANDOVER SHEET</strong>
+            <div id="print-timestamp" class="print-meta"></div>
+          </div>
+          <div id="print-acuity-summary" class="print-acuity"></div>
+        </div>
+        <table id="print-vitals-table" class="print-vitals-table" aria-label="Patient Vitals Summary"></table>
+      </div>
+
+      <!-- SUB-VIEW: TRIAGE DASHBOARD (#/dashboard) -->
+      <section id="page-dashboard" class="workspace-page">
+        <div class="page-header">
+          <div>
+            <p class="eyebrow eyebrow--muted" data-i18n="reportEyebrow">DETERMINISTIC SAFETY &amp; XAI TRIAGE ENGINE</p>
+            <h1 class="page-title" data-i18n="reportTitle">Preliminary Health Risk &amp; Triage Report</h1>
+          </div>
+          <div class="page-actions no-print">
+            <button type="button" id="btn-read-aloud" class="btn btn--outline" aria-label="Read triage guidance aloud">
+              🔊 Read Triage Guidance Aloud
+            </button>
+            <button type="button" id="btn-reclarify" class="btn btn--outline hidden">Review Clarifying Questions</button>
+            <a href="#/intake" class="btn btn--secondary">+ New Assessment</a>
+          </div>
+        </div>
+
+        <!-- Card 1: Urgency & Escalation Card -->
+        <article id="card-urgency" class="card card--accent-crimson">
+          <div class="card-header-row">
+            <div class="urgency-badges">
+              <span id="urgency-pill" class="urgency-pill urgency-pill--crimson">EMERGENCY OVERRIDE</span>
+              <span id="safety-lock-pill" class="pill pill--mono hidden">0 MS DETERMINISTIC LOCK</span>
+              <span id="sim-active-pill" class="pill pill--amber hidden">WHAT-IF SIMULATION ACTIVE</span>
+            </div>
+            <span id="assessment-timestamp" class="mono-meta"></span>
+          </div>
+
+          <div id="urgency-banner" class="alert-surface alert-surface--crimson">
+            <strong id="urgency-headline">Immediate Emergency Escalation Required</strong>
+            <p id="urgency-rationale"></p>
+          </div>
+
+          <div class="urgency-grid">
+            <div class="urgency-stat">
+              <span class="eyebrow eyebrow--muted" data-i18n="lblTimeframe">CONSULTATION TIMEFRAME</span>
+              <div id="urgency-timeframe" class="stat-value">Immediate (0–15 mins / Call EMS)</div>
+            </div>
+            <div class="urgency-stat">
+              <span class="eyebrow eyebrow--muted" data-i18n="lblSpecialty">TARGET MEDICAL SPECIALTY</span>
+              <div id="urgency-specialty" class="stat-value">Emergency Medicine &amp; Cardiology</div>
+            </div>
+            <div class="urgency-stat">
+              <span class="eyebrow eyebrow--muted" data-i18n="lblNextAction">PRIMARY ACTION PROTOCOL</span>
+              <div id="urgency-action" class="stat-value">Proceed to nearest Cardiac Emergency / ER</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Composite Risk Index (0-100) Card -->
+        <article id="card-risk-index" class="card card--accent-emerald">
+          <div class="card-header-row">
+            <div>
+              <p class="eyebrow eyebrow--muted">QUANTIFIED PHYSIOLOGICAL &amp; SYMPTOM SCORE</p>
+              <h2 class="card-title" data-i18n="lblCompositeRisk">Composite Risk Index (0–100)</h2>
+            </div>
+            <div class="urgency-badges">
+              <span id="news2-pill-dashboard" class="pill pill--emerald">NEWS2: 0 • LOW CLINICAL RISK</span>
+              <span id="engine-mode-badge" class="pill pill--emerald">● DETERMINISTIC OFFLINE ENGINE</span>
+            </div>
+          </div>
+
+          <div class="risk-index-layout">
+            <div class="gauge-container">
+              <svg class="risk-gauge" viewBox="0 0 180 180" aria-label="Composite Risk Score Gauge">
+                <circle class="gauge-track" cx="90" cy="90" r="74" />
+                <circle id="gauge-progress" class="gauge-progress" cx="90" cy="90" r="74" stroke-dasharray="464.96" stroke-dashoffset="464.96" />
+              </svg>
+              <div class="gauge-center">
+                <div id="gauge-score" class="gauge-score">0</div>
+                <div class="gauge-scale">/ 100 RISK</div>
+              </div>
+            </div>
+
+            <div class="vitals-and-differential">
+              <div>
+                <p class="eyebrow eyebrow--muted">PHYSIOLOGICAL VITALS TELEMETRY</p>
+                <div id="vitals-telemetry-strip" class="telemetry-strip"></div>
+              </div>
+
+              <div class="differential-block">
+                <p class="eyebrow eyebrow--muted">DIFFERENTIAL SYSTEM RISK INDICATORS</p>
+                <div id="differential-bars" class="differential-bars"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2B: Collapsible Interactive Clinical Sensitivity & What-If Simulator -->
+        <article id="card-simulator" class="card card--accent-amber no-print">
+          <div class="card-header-row simulator-header">
+            <div>
+              <p class="eyebrow eyebrow--amber">REAL-TIME DETERMINISTIC SENSITIVITY ENGINE</p>
+              <h2 class="card-title">Interactive Clinical Sensitivity &amp; What-If Simulator</h2>
+            </div>
+            <div class="simulator-header-actions">
+              <button type="button" id="btn-reset-simulator" class="btn btn--outline btn--sm">Reset to Recorded Vitals</button>
+              <button type="button" id="btn-toggle-simulator" class="btn btn--outline btn--sm" aria-expanded="true">
+                Collapse ▴
+              </button>
+            </div>
+          </div>
+
+          <div id="simulator-body" class="simulator-body">
+            <p class="helper-text">Drag any vital slider to test live physiological threshold effects on the Composite Risk Index, Emergency Red-Flag Lock, and XAI Attribution Ledger.</p>
+            <div class="simulator-grid">
+              <div class="sim-slider-box">
+                <div class="sim-slider-top">
+                  <label for="sim-sbp" class="field-label">Systolic BP (80–220 mmHg)</label>
+                  <span id="sim-sbp-val" class="sim-readout">120 mmHg</span>
+                </div>
+                <input type="range" id="sim-sbp" class="range-control" min="80" max="220" value="120">
+                <div class="sim-threshold-hint">Red Flag: &lt; 90 or ≥ 180 mmHg</div>
+              </div>
+
+              <div class="sim-slider-box">
+                <div class="sim-slider-top">
+                  <label for="sim-hr" class="field-label">Heart Rate (40–160 bpm)</label>
+                  <span id="sim-hr-val" class="sim-readout">78 bpm</span>
+                </div>
+                <input type="range" id="sim-hr" class="range-control" min="40" max="160" value="78">
+                <div class="sim-threshold-hint">Red Flag: &lt; 45 or &gt; 130 bpm</div>
+              </div>
+
+              <div class="sim-slider-box">
+                <div class="sim-slider-top">
+                  <label for="sim-spo2" class="field-label">SpO2 (80–100%)</label>
+                  <span id="sim-spo2-val" class="sim-readout">98%</span>
+                </div>
+                <input type="range" id="sim-spo2" class="range-control" min="80" max="100" value="98">
+                <div class="sim-threshold-hint">Red Flag: &lt; 92%</div>
+              </div>
+
+              <div class="sim-slider-box">
+                <div class="sim-slider-top">
+                  <label for="sim-temp" class="field-label">Temperature (96–105°F)</label>
+                  <span id="sim-temp-val" class="sim-readout">98.6°F</span>
+                </div>
+                <input type="range" id="sim-temp" class="range-control" min="96" max="105" step="0.1" value="98.6">
+                <div class="sim-threshold-hint">NEWS2 +2: ≥ 102.4°F (39.1°C)</div>
+              </div>
+
+              <div class="sim-slider-box">
+                <div class="sim-slider-top">
+                  <label for="sim-rr" class="field-label">Respiratory Rate (6–40 /min)</label>
+                  <span id="sim-rr-val" class="sim-readout">16 /min</span>
+                </div>
+                <input type="range" id="sim-rr" class="range-control" min="6" max="40" value="16">
+                <div class="sim-threshold-hint">NEWS2 +3: ≤ 8 or ≥ 25 /min</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Explainable AI (XAI) Factor Breakdown Card -->
+        <article id="card-xai" class="card card--accent-amber">
+          <div class="card-header-row">
+            <div>
+              <p class="eyebrow eyebrow--muted">TRANSPARENT CLINICAL ATTRIBUTION</p>
+              <h2 class="card-title" data-i18n="lblXaiTitle">Explainable AI (XAI) Factor Breakdown</h2>
+            </div>
+            <span id="xai-total-badge" class="pill pill--amber">SCORE = 0 PTS</span>
+          </div>
+
+          <div id="interaction-alerts-dashboard" class="interaction-alerts hidden"></div>
+
+          <p id="xai-clinical-summary" class="clinical-summary-text"></p>
+
+          <div id="differential-considerations-box" class="considerations-box">
+            <p class="eyebrow eyebrow--muted">3 DIFFERENTIAL CLINICAL CONSIDERATIONS (NON-DIAGNOSTIC)</p>
+            <ul id="differential-considerations-list" class="considerations-list"></ul>
+          </div>
+
+          <div id="xai-factors-list" class="xai-factors-list"></div>
+        </article>
+
+        <!-- Card 3B: Longitudinal Patient Risk & Vitals Trajectory (Pure SVG) -->
+        <article id="card-trajectory-dashboard" class="card card--accent-emerald">
+          <div class="card-header-row">
+            <div>
+              <p class="eyebrow eyebrow--muted">LONGITUDINAL MULTI-VISIT TRACKING</p>
+              <h2 class="card-title">Patient Risk &amp; Vitals Trajectory</h2>
+            </div>
+            <span id="trajectory-delta-dashboard" class="pill pill--blue">Baseline Visit</span>
+          </div>
+          <div id="trajectory-wrap-dashboard" class="trajectory-wrap">
+            <div id="trajectory-svg-dashboard" class="trajectory-svg-container"></div>
+            <div id="trajectory-tooltip-dashboard" class="trajectory-tooltip hidden"></div>
+          </div>
+        </article>
+
+        <!-- Card 4: 1-Click SBAR Doctor Handover Card -->
+        <article id="card-sbar" class="card card--accent-emerald">
+          <div class="card-header-row">
+            <div>
+              <p class="eyebrow eyebrow--muted">STRUCTURED PHYSICIAN COMMUNICATION • CLINICAL ENGLISH</p>
+              <h2 class="card-title" data-i18n="lblSbarTitle">1-Click SBAR Doctor Handover</h2>
+            </div>
+            <div class="sbar-actions no-print">
+              <button type="button" id="btn-print-sbar" class="btn btn--primary">Print / Export Clinical PDF</button>
+              <button type="button" id="btn-qr-sbar" class="btn btn--outline">Generate Handover QR Code</button>
+            </div>
+          </div>
+
+          <div id="sbar-grid-dashboard" class="sbar-grid"></div>
+
+          <div class="doctor-questions-box">
+            <p class="eyebrow eyebrow--muted">3 TARGETED QUESTIONS TO ASK YOUR DOCTOR</p>
+            <ol id="doctor-questions-list" class="doctor-questions-list"></ol>
+          </div>
+        </article>
+
+        <div class="clinical-safety-banner" role="note">
+          <strong>Clinical Safety &amp; Scope Disclaimer:</strong> ArogyaTriage AI provides preliminary risk stratification, NEWS2 vital screening, and SBAR handover formatting for clinical decision support only. It is not a medical diagnosis. In a medical emergency, contact emergency services (108 / 112 / 911) immediately.
+        </div>
+      </section>
+
+      <!-- SUB-VIEW: GUIDED INTAKE WIZARD (#/intake) -->
+      <section id="page-intake" class="workspace-page hidden">
+        <div class="page-header">
+          <div>
+            <p class="eyebrow eyebrow--muted">MULTI-STEP CLINICAL ASSESSMENT WIZARD</p>
+            <h1 class="page-title">New Preliminary Health Risk Assessment</h1>
+          </div>
+          <div class="page-actions">
+            <span id="wizard-step-badge" class="pill pill--amber">STEP 1 OF 3</span>
+          </div>
+        </div>
+
+        <div class="card card--accent-amber wizard-card">
+          <div class="wizard-stepper" role="tablist">
+            <button type="button" class="stepper-tab active" data-step="1">1. Demographics &amp; Symptoms</button>
+            <button type="button" class="stepper-tab" data-step="2">2. Vitals &amp; Biomarkers</button>
+            <button type="button" class="stepper-tab" data-step="3">3. History &amp; Submit</button>
+          </div>
+
+          <div id="wizard-validation-alert" class="alert-surface alert-surface--crimson hidden" role="alert"></div>
+
+          <form id="intake-wizard-form" novalidate>
+            <!-- Step 1 -->
+            <div class="wizard-step" data-step-panel="1">
+              <div class="form-grid-3">
+                <div class="field-group">
+                  <label for="in-name" class="field-label">Patient Full Name / ID *</label>
+                  <input type="text" id="in-name" class="input-control" placeholder="e.g., Rohan Sharma or PT-1042">
+                </div>
+                <div class="field-group">
+                  <label for="in-age" class="field-label">Age (Years) *</label>
+                  <input type="number" id="in-age" class="input-control" min="0" max="120" value="42">
+                </div>
+                <div class="field-group">
+                  <label for="in-sex" class="field-label">Biological Sex</label>
+                  <select id="in-sex" class="input-control">
+                    <option value="M">Male (M)</option>
+                    <option value="F">Female (F)</option>
+                    <option value="O">Other / Prefer not to say</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="in-chief" class="field-label">Primary Chief Complaint *</label>
+                <input type="text" id="in-chief" class="input-control" placeholder="e.g., Chest pain, persistent high fever, dizziness and excessive thirst">
+              </div>
+
+              <div class="field-group">
+                <div class="label-with-action">
+                  <label for="in-narrative" class="field-label">Symptom Narrative (Multilingual Voice Dictation)</label>
+                  <div class="voice-controls">
+                    <span id="voice-lang-badge-1" class="pill pill--blue">en-US</span>
+                    <button type="button" class="btn btn--voice btn-voice-trigger" data-target="in-narrative">
+                      <span class="mic-dot"></span>
+                      <span class="voice-btn-label">🎙 Speak Symptoms</span>
+                    </button>
+                  </div>
+                </div>
+                <textarea id="in-narrative" rows="3" class="input-control" placeholder="Describe onset, radiation, triggers, associated symptoms (e.g., sweating, shortness of breath, nausea)..."></textarea>
+                <div id="voice-interim-1" class="voice-interim-box hidden"></div>
+                <p id="voice-status-1" class="helper-text">Connected to top-bar language selector (English, Hindi, Kannada).</p>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">Presenting &amp; Associated Symptoms</span>
+                <div class="checkbox-chips">
+                  <label class="chip-check"><input type="checkbox" name="sym" value="chest_pain"> Chest Pain / Pressure</label>
+                  <label class="chip-check"><input type="checkbox" name="sym" value="shortness_of_breath"> Shortness of Breath</label>
+                  <label class="chip-check"><input type="checkbox" name="sym" value="diaphoresis"> Diaphoresis (Cold Sweat)</label>
+                  <label class="chip-check"><input type="checkbox" name="sym" value="high_fever"> High Fever</label>
+                  <label class="chip-check"><input type="checkbox" name="sym" value="dizziness"> Dizziness / Syncope</label>
+                  <label class="chip-check"><input type="checkbox" name="sym" value="fatigue"> Persistent Fatigue</label>
+                  <label class="chip-check"><input type="checkbox" name="sym" value="polydipsia"> Excessive Thirst</label>
+                  <label class="chip-check"><input type="checkbox" name="sym" value="headache"> Headache</label>
+                  <label class="chip-check"><input type="checkbox" name="sym" value="abdominal_pain"> Abdominal Pain</label>
+                  <label class="chip-check"><input type="checkbox" name="sym" value="cough"> Cough / Sore Throat</label>
+                  <label class="chip-check"><input type="checkbox" name="sym" value="nausea"> Nausea / Vomiting</label>
+                </div>
+              </div>
+
+              <div class="wizard-nav">
+                <span></span>
+                <button type="button" class="btn btn--primary" data-next-step="2">Next: Vitals &amp; Biomarkers →</button>
+              </div>
+            </div>
+
+            <!-- Step 2: Vitals, Biomarkers & Lab Report / Vitals Slip OCR -->
+            <div class="wizard-step hidden" data-step-panel="2">
+              <div class="alert-surface alert-surface--info">
+                <strong>Deterministic Red-Flag Guardrails Active</strong>
+                <p>Values crossing critical physiological thresholds (Systolic BP ≥ 180 or &lt; 90, SpO2 &lt; 92%, HR &gt; 130 or &lt; 45) automatically lock triage to EMERGENCY.</p>
+              </div>
+
+              <!-- Lab Report / Prescription Image OCR & Biomarker Extractor -->
+              <div class="ocr-upload-panel">
+                <div class="label-with-action">
+                  <div>
+                    <span class="eyebrow eyebrow--amber">MULTIMODAL BIOMARKER EXTRACTOR</span>
+                    <div class="ocr-title">Upload Lab Report or Vitals Slip (JPG/PNG)</div>
+                  </div>
+                  <button type="button" id="btn-parse-sample-lab" class="btn btn--outline btn--sm">
+                    Parse Sample CBC &amp; Metabolic Panel
+                  </button>
+                </div>
+
+                <div id="ocr-dropzone" class="ocr-dropzone" tabindex="0" role="button" aria-label="Upload Lab Report or Vitals Slip JPG or PNG">
+                  <input type="file" id="ocr-file-input" accept="image/jpeg,image/png,image/webp" class="hidden">
+                  <div id="ocr-dropzone-empty" class="ocr-dropzone-content">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    <span>Drag &amp; drop a lab report or vitals slip here, or <strong>click to browse JPG/PNG</strong></span>
+                    <span class="mono-meta" id="ocr-mode-hint">Offline Simulator Ready • Add Gemini Key in ⚙ AI Engine Settings for live Vision OCR</span>
+                  </div>
+                  <div id="ocr-preview-row" class="ocr-preview-row hidden">
+                    <img id="ocr-thumb" alt="Uploaded lab slip preview" class="ocr-thumb">
+                    <div class="ocr-preview-meta">
+                      <strong id="ocr-file-name"></strong>
+                      <span id="ocr-extract-status" class="mono-meta">Ready</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="field-group">
+                  <div class="label-with-action">
+                    <label for="in-sbp" class="field-label">Systolic BP (40–300 mmHg)</label>
+                    <span class="ai-extracted-badge hidden" data-ai-badge="in-sbp">AI Extracted</span>
+                  </div>
+                  <input type="number" id="in-sbp" class="input-control input-mono" min="40" max="300" value="120">
+                </div>
+                <div class="field-group">
+                  <div class="label-with-action">
+                    <label for="in-dbp" class="field-label">Diastolic BP (20–200 mmHg)</label>
+                    <span class="ai-extracted-badge hidden" data-ai-badge="in-dbp">AI Extracted</span>
+                  </div>
+                  <input type="number" id="in-dbp" class="input-control input-mono" min="20" max="200" value="80">
+                </div>
+                <div class="field-group">
+                  <div class="label-with-action">
+                    <label for="in-hr" class="field-label">Heart Rate (20–260 bpm)</label>
+                    <span class="ai-extracted-badge hidden" data-ai-badge="in-hr">AI Extracted</span>
+                  </div>
+                  <input type="number" id="in-hr" class="input-control input-mono" min="20" max="260" value="78">
+                </div>
+                <div class="field-group">
+                  <div class="label-with-action">
+                    <label for="in-rr" class="field-label">Respiratory Rate (4–60 /min)</label>
+                    <span class="ai-extracted-badge hidden" data-ai-badge="in-rr">AI Extracted</span>
+                  </div>
+                  <input type="number" id="in-rr" class="input-control input-mono" min="4" max="60" value="16">
+                </div>
+                <div class="field-group">
+                  <div class="label-with-action">
+                    <label for="in-spo2" class="field-label">SpO2 (30–100%)</label>
+                    <span class="ai-extracted-badge hidden" data-ai-badge="in-spo2">AI Extracted</span>
+                  </div>
+                  <input type="number" id="in-spo2" class="input-control input-mono" min="30" max="100" value="98">
+                </div>
+                <div class="field-group">
+                  <label for="in-temp" class="field-label">Temperature (85–112°F)</label>
+                  <input type="number" id="in-temp" class="input-control input-mono" step="0.1" min="85" max="112" value="98.6">
+                </div>
+                <div class="field-group">
+                  <div class="label-with-action">
+                    <label for="in-glucose" class="field-label">Glucose (15–1000 mg/dL)</label>
+                    <span class="ai-extracted-badge hidden" data-ai-badge="in-glucose">AI Extracted</span>
+                  </div>
+                  <input type="number" id="in-glucose" class="input-control input-mono" min="15" max="1000" value="105">
+                </div>
+                <div class="field-group">
+                  <div class="label-with-action">
+                    <label for="in-hba1c" class="field-label">HbA1c (3.0–20.0% Opt.)</label>
+                    <span class="ai-extracted-badge hidden" data-ai-badge="in-hba1c">AI Extracted</span>
+                  </div>
+                  <input type="number" id="in-hba1c" class="input-control input-mono" step="0.1" min="3.0" max="20.0" placeholder="5.6">
+                </div>
+              </div>
+
+              <div class="wizard-nav">
+                <button type="button" class="btn btn--outline" data-prev-step="1">← Back</button>
+                <button type="button" class="btn btn--primary" data-next-step="3">Next: Duration &amp; History →</button>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="wizard-step hidden" data-step-panel="3">
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label for="in-duration" class="field-label">Symptom Duration</label>
+                  <select id="in-duration" class="input-control">
+                    <option value="acute_hours">Sudden (&lt; 6 hours)</option>
+                    <option value="subacute_days" selected>1–3 days</option>
+                    <option value="prolonged_week">4–7 days</option>
+                    <option value="chronic">&gt; 1 week</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="in-severity" class="field-label">Self-Reported Pain / Distress (1–10)</label>
+                  <input type="range" id="in-severity" min="1" max="10" value="5" class="range-control">
+                  <div class="range-caption">Severity: <strong id="severity-display">5</strong> / 10</div>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">Known Comorbidities &amp; Risk Factors</span>
+                <div class="checkbox-chips">
+                  <label class="chip-check"><input type="checkbox" name="comorb" value="hypertension"> Hypertension</label>
+                  <label class="chip-check"><input type="checkbox" name="comorb" value="diabetes"> Diabetes Mellitus</label>
+                  <label class="chip-check"><input type="checkbox" name="comorb" value="cad"> Known Coronary Disease</label>
+                  <label class="chip-check"><input type="checkbox" name="comorb" value="asthma_copd"> Asthma / COPD</label>
+                  <label class="chip-check"><input type="checkbox" name="comorb" value="ckd"> Chronic Kidney Disease</label>
+                  <label class="chip-check"><input type="checkbox" name="comorb" value="immunocompromised"> Immunocompromised</label>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="label-with-action">
+                  <label for="in-notes" class="field-label">Free-Text Clinical Notes &amp; Medications</label>
+                  <div class="voice-controls">
+                    <span id="voice-lang-badge-3" class="pill pill--blue">en-US</span>
+                    <button type="button" class="btn btn--voice btn-voice-trigger" data-target="in-notes">
+                      <span class="mic-dot"></span>
+                      <span class="voice-btn-label">🎙 Speak Symptoms</span>
+                    </button>
+                  </div>
+                </div>
+                <textarea id="in-notes" rows="3" class="input-control" placeholder="Current medications, known allergies, recent hospitalizations, or clinician observations..."></textarea>
+                <div id="voice-interim-3" class="voice-interim-box hidden"></div>
+              </div>
+
+              <div class="wizard-nav">
+                <button type="button" class="btn btn--outline" data-prev-step="2">← Back</button>
+                <button type="submit" id="btn-run-triage" class="btn btn--primary">Run Deterministic Triage &amp; Risk Score →</button>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="clinical-safety-banner" role="note">
+          <strong>Clinical Safety &amp; Bounding Guardrails:</strong> Impossible physiological inputs (e.g., SpO2 &gt; 100%, negative vitals, Diastolic BP ≥ Systolic BP) are blocked prior to scoring. This tool provides preliminary risk stratification only and is not a substitute for emergency medical evaluation.
+        </div>
+      </section>
+
+      <!-- SUB-VIEW: EXPLAINABLE RISK LEDGER (#/ledger) -->
+      <section id="page-ledger" class="workspace-page hidden">
+        <div class="page-header">
+          <div>
+            <p class="eyebrow eyebrow--muted">FULL CLINICAL AUDIT TRAIL</p>
+            <h1 class="page-title">Explainable Risk Ledger</h1>
+          </div>
+          <a href="#/dashboard" class="btn btn--outline">← Back to Triage Report</a>
+        </div>
+
+        <article class="card card--accent-amber">
+          <div class="card-header-row">
+            <div>
+              <p class="eyebrow eyebrow--muted">RULE-BY-RULE SCORING TRANSPARENCY &amp; NEWS2</p>
+              <h2 class="card-title">Point Attribution &amp; Safety Gate Evaluation</h2>
+            </div>
+            <div class="urgency-badges">
+              <span id="news2-pill-ledger" class="pill pill--emerald">NEWS2: 0 • LOW</span>
+              <span id="ledger-score-pill" class="pill pill--amber">0 / 100</span>
+            </div>
+          </div>
+
+          <div id="news2-breakdown-ledger" class="telemetry-strip"></div>
+          <div id="interaction-alerts-ledger" class="interaction-alerts hidden"></div>
+          <div id="ledger-table-wrap" class="ledger-table-wrap"></div>
+        </article>
+
+        <!-- Longitudinal Patient Risk & Vitals Trajectory (Pure SVG) -->
+        <article id="card-trajectory-ledger" class="card card--accent-emerald">
+          <div class="card-header-row">
+            <div>
+              <p class="eyebrow eyebrow--muted">LONGITUDINAL MULTI-VISIT TRACKING</p>
+              <h2 class="card-title">Patient Risk &amp; Vitals Trajectory</h2>
+            </div>
+            <span id="trajectory-delta-ledger" class="pill pill--blue">Baseline Visit</span>
+          </div>
+          <div id="trajectory-wrap-ledger" class="trajectory-wrap">
+            <div id="trajectory-svg-ledger" class="trajectory-svg-container"></div>
+            <div id="trajectory-tooltip-ledger" class="trajectory-tooltip hidden"></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- SUB-VIEW: SBAR DOCTOR HANDOVER (#/sbar) -->
+      <section id="page-sbar" class="workspace-page hidden">
+        <div class="page-header">
+          <div>
+            <p class="eyebrow eyebrow--muted">CLINICAL TRANSFER PROTOCOL</p>
+            <h1 class="page-title">SBAR Doctor Handover</h1>
+          </div>
+          <div class="page-actions no-print">
+            <button type="button" id="btn-print-sbar-page" class="btn btn--primary">Print / Export Clinical PDF</button>
+            <button type="button" id="btn-qr-sbar-page" class="btn btn--outline">Generate Handover QR Code</button>
+          </div>
+        </div>
+
+        <article class="card card--accent-emerald">
+          <div class="field-group no-print">
+            <label for="sbar-clinician-notes" class="field-label">Editable Clinician / Triage Nurse Handover Notes</label>
+            <textarea id="sbar-clinician-notes" rows="2" class="input-control" placeholder="Add pre-arrival observations, medication updates, or escort instructions (syncs live with SBAR & QR payload)..."></textarea>
+          </div>
+          <div id="sbar-grid-standalone" class="sbar-grid"></div>
+          <div class="doctor-questions-box">
+            <p class="eyebrow eyebrow--muted">3 TARGETED QUESTIONS TO ASK YOUR DOCTOR</p>
+            <ol id="doctor-questions-standalone" class="doctor-questions-list"></ol>
+          </div>
+        </article>
+      </section>
+
+      <!-- SUB-VIEW: SPECIALIST ROUTING (#/routing) -->
+      <section id="page-routing" class="workspace-page hidden">
+        <div class="page-header">
+          <div>
+            <p class="eyebrow eyebrow--muted">CARE PATHWAY &amp; ESCALATION DIRECTORY</p>
+            <h1 class="page-title">Specialist Routing &amp; Care Pathways</h1>
+          </div>
+          <a href="#/dashboard" class="btn btn--outline">← Back to Triage Report</a>
+        </div>
+
+        <article class="card card--accent-emerald">
+          <div class="card-header-row">
+            <div>
+              <p class="eyebrow eyebrow--muted">RECOMMENDED CARE PATHWAY FOR CURRENT CASE</p>
+              <h2 id="routing-primary-title" class="card-title">Recommended Specialty</h2>
+            </div>
+            <span id="routing-urgency-badge" class="urgency-pill urgency-pill--emerald">NORMAL</span>
+          </div>
+
+          <div class="routing-filter-bar no-print" role="group" aria-label="Filter Care Pathways">
+            <button type="button" class="filter-pill active" data-routing-filter="recommended">Urgency-Matched Pathways</button>
+            <button type="button" class="filter-pill" data-routing-filter="all">All Clinical Pathways</button>
+            <button type="button" class="filter-pill" data-routing-filter="emergency">Emergency (&lt; 15 mins)</button>
+            <button type="button" class="filter-pill" data-routing-filter="outpatient">Specialist Clinic (24–48 hrs)</button>
+            <button type="button" class="filter-pill" data-routing-filter="routine">Tele-Consult / GP</button>
+          </div>
+
+          <div id="routing-cards-grid" class="routing-grid"></div>
+        </article>
+      </section>
+
+      <!-- SUB-VIEW: CLINICAL TRIAGE QUEUE & ANALYTICS (#/queue) -->
+      <section id="page-queue" class="workspace-page hidden">
+        <div class="page-header">
+          <div>
+            <p class="eyebrow eyebrow--muted">FRONTLINE CLINIC ANALYTICS &amp; LOG</p>
+            <h1 class="page-title">Clinical Triage Queue &amp; Analytics</h1>
+          </div>
+          <div class="page-actions no-print">
+            <button type="button" id="btn-export-csv" class="btn btn--primary">Export Queue CSV</button>
+            <button type="button" id="btn-export-json" class="btn btn--outline">Export Backup JSON</button>
+            <a href="#/intake" class="btn btn--secondary">+ New Assessment</a>
+          </div>
+        </div>
+
+        <!-- 4-Card KPI Summary Strip -->
+        <div class="queue-kpi-grid" aria-label="Triage Queue Summary Metrics">
+          <article class="card queue-kpi-card card--accent-navy">
+            <span class="eyebrow eyebrow--muted">TOTAL SCREENED</span>
+            <div id="kpi-total-screened" class="queue-kpi-val">0</div>
+            <span class="mono-meta">STORED ASSESSMENTS</span>
+          </article>
+          <article class="card queue-kpi-card card--accent-crimson">
+            <span class="eyebrow eyebrow--muted">EMERGENCY ESCALATIONS</span>
+            <div id="kpi-emergency-count" class="queue-kpi-val queue-kpi-val--crimson">0</div>
+            <span class="mono-meta">RED-FLAG OVERRIDE</span>
+          </article>
+          <article class="card queue-kpi-card card--accent-amber">
+            <span class="eyebrow eyebrow--muted">URGENT / MODERATE</span>
+            <div id="kpi-urgent-count" class="queue-kpi-val queue-kpi-val--amber">0</div>
+            <span class="mono-meta">TIMELY CLINICIAN REVIEW</span>
+          </article>
+          <article class="card queue-kpi-card card--accent-emerald">
+            <span class="eyebrow eyebrow--muted">SELF-CARE / ROUTINE</span>
+            <div id="kpi-routine-count" class="queue-kpi-val queue-kpi-val--emerald">0</div>
+            <span class="mono-meta">LOW PRELIMINARY RISK</span>
+          </article>
+        </div>
+
+        <!-- Queue Controls & Table Card -->
+        <article class="card card--accent-amber">
+          <div class="queue-toolbar">
+            <div class="routing-filter-bar" role="group" aria-label="Filter Triage Queue">
+              <button type="button" class="filter-pill active" data-queue-filter="all">All</button>
+              <button type="button" class="filter-pill" data-queue-filter="emergency">Emergency</button>
+              <button type="button" class="filter-pill" data-queue-filter="urgent">Urgent</button>
+              <button type="button" class="filter-pill" data-queue-filter="routine">Routine</button>
+              <button type="button" class="filter-pill" data-queue-filter="self-care">Self-Care</button>
+            </div>
+
+            <div class="queue-search-sort">
+              <input type="text" id="queue-search-input" class="input-control queue-search-box" placeholder="Filter by patient name or symptom...">
+              <select id="queue-sort-select" class="input-control queue-sort-select" aria-label="Sort Triage Queue">
+                <option value="risk_desc" selected>Highest Risk First</option>
+                <option value="recent_desc">Most Recent</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="queue-table-wrap" class="ledger-table-wrap"></div>
+        </article>
+      </section>
+
+      <footer class="print-only print-footer">
+        <span id="print-footer-stamp"></span>
+        <span>Decision Support Only • Not a Replacement for Emergency Care</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       MODAL 1: DYNAMIC 3-QUESTION CLARIFYING MODAL (Score 35-65)
+  ========================================================== -->
+  <div id="modal-clarify" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="clarify-title">
+    <div class="modal-card card--accent-amber">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow eyebrow--amber">MODERATE RISK ZONE (SCORE 35–65) • REFINEMENT REQUIRED</p>
+          <h2 id="clarify-title" class="modal-title">Clinical Clarification Required (3 Quick Questions)</h2>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-clarify" aria-label="Close modal">✕</button>
+      </div>
+      <p id="clarify-intro" class="modal-subtitle">Initial assessment falls in the moderate clinical zone. Answer these 3 targeted questions to refine urgency and specialist routing.</p>
+      <form id="clarify-form" class="clarify-form">
+        <div id="clarify-questions-container" class="clarify-questions-list"></div>
+        <div class="modal-footer">
+          <button type="button" id="btn-skip-clarify" class="btn btn--outline">Keep Baseline Score</button>
+          <button type="submit" class="btn btn--primary">Refine Final Risk Score →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: MOBILE QR TRANSFER MODAL
+  ========================================================== -->
+  <div id="modal-qr" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="modal-card card--accent-emerald modal-card--sm">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow eyebrow--muted">OFFLINE HANDOVER JSON PAYLOAD</p>
+          <h2 id="qr-modal-title" class="modal-title">SBAR Handover QR Code</h2>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-qr" aria-label="Close modal">✕</button>
+      </div>
+      <div class="qr-body">
+        <div id="qr-svg-container" class="qr-svg-box" aria-label="SBAR Handover QR Matrix"></div>
+        <p class="helper-text">Scan at hospital reception / triage desk or copy the compact SBAR JSON payload below.</p>
+        <pre id="qr-payload-preview" class="qr-payload-preview"></pre>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-copy-sbar" class="btn btn--primary btn--full">Copy SBAR JSON Payload</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: AI ENGINE SETTINGS MODAL (sessionStorage ONLY)
+  ========================================================== -->
+  <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-card card--accent-emerald modal-card--sm">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow eyebrow--muted">HYBRID SAFETY &amp; VISION OCR ARCHITECTURE</p>
+          <h2 id="settings-modal-title" class="modal-title">⚙ AI Engine Settings</h2>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-settings" aria-label="Close modal">✕</button>
+      </div>
+      <div class="settings-body">
+        <div class="alert-surface alert-surface--emerald">
+          <strong>100% Offline Deterministic Core Active</strong>
+          <p>Red-flag safety overrides, scoring, XAI ledger, and SBAR handover work offline. Adding a key enables live Gemini 2.5 Flash Vision OCR &amp; clinical enrichment.</p>
+        </div>
+        <form id="settings-form" class="settings-form">
+          <div class="field-group">
+            <label for="gemini-api-key" class="field-label">Optional Google Gemini API Key</label>
+            <input type="password" id="gemini-api-key" class="input-control" placeholder="AIza... (stored in sessionStorage only)">
+            <p class="helper-text">Stored strictly in <code>sessionStorage</code> (cleared automatically when this browser tab closes). Never overrides hard emergency safety rules.</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" id="btn-clear-key" class="btn btn--outline">Clear Key (Offline Only)</button>
+            <button type="submit" class="btn btn--primary">Save to Session</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container no-print" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
